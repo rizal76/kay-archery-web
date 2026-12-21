@@ -1,0 +1,11 @@
+/* Brand tokens: values come from kay-docs/brand/tokens.json. Shared by every page. */
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --cream:#F7F4EA;--card:#FFFCF5;--text:#292D25;--line:#E6E1D5;
+  --forest:#456548;--forest-hover:#3C5A42;--forest-press:#314A36;
+  --walnut:#76543D;--walnut-press:#563A2B;
+  --stage:#1E2F23;--stage-card:#293D30;--stage-raised:#344A39;
+  --sage:#A9C58B;--sage-hover:#B8D49A;--sage-press:#8EAD72;
+  --sand:#D7B18D;--sand-deep:#B98B65;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}

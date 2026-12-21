@@ -1,15 +1,205 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home · KayArchery</title><meta name="description" content="KayArchery: shot-by-shot form analysis for archers, from your phone camera."><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="wrap"><a href="./">KayArchery</a><nav><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="delete-account/">Delete account</a></nav></div></header>
-<main class="wrap">
-<h1>See your shot, one arrow at a time.</h1>
-<div class="hero"><p>KayArchery watches your shot through your phone camera and shows what your body did at each phase: stance, draw, anchor, release and follow-through, with a simple cue and drill for what to work on next.</p>
-<p><strong>Closed beta.</strong> The app is being tested with a small group of archers on Android. A public release comes later.</p>
-<p><a class="btn" href="mailto:hello@kay-archery.pro?subject=KayArchery%20beta">Ask about the beta</a></p></div>
-<h2>How it works</h2><ul><li>Record a clip of up to 25 seconds, or pick one from your gallery.</li><li>The app finds your pose and the shot phases and shows them on a timeline.</li><li>You get a short explanation, a cue and a drill for each point to improve.</li></ul>
-<h2>Plans</h2><p>The free plan includes 1 video. Free videos are not persistent. A paid plan, bought through Google Play, keeps your videos and lets you analyse as many as you like.</p>
-<h2>Contact</h2><p><a href="mailto:hello@kay-archery.pro">hello@kay-archery.pro</a></p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KayArchery: see what your body does in every shot</title>
+<meta name="description" content="KayArchery is an Android app in development for recurve and barebow archers. Film a shot with your phone and see what your body did, from set-up to follow-through.">
+<link rel="canonical" href="https://www.kay-archery.pro/">
+<meta name="theme-color" content="#1E2F23">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.kay-archery.pro/">
+<meta property="og:title" content="KayArchery: every shot tells a story">
+<meta property="og:description" content="Film a shot with your phone and see what your body did, from set-up to follow-through. In development for Android.">
+<meta property="og:image" content="https://www.kay-archery.pro/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/brand.css">
+<link rel="stylesheet" href="assets/home.css">
+<script type="module" src="assets/stage.js"></script>
+<script type="module" src="assets/screens.js"></script>
+<script type="module" src="assets/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="./"><img src="assets/img/logo.webp" width="40" height="40" alt="">KayArchery</a>
+  <nav aria-label="Main">
+    <a href="#set-up">The shot</a>
+    <a href="#app">The app</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="btn small" href="#try">Try it</a>
+</header>
+
+<main id="main">
+  <div class="story">
+    <div class="stage" aria-hidden="true"><canvas></canvas></div>
+
+    <section class="hero" data-key="hero">
+      <div class="copy">
+        <h1>Every shot tells a story.</h1>
+        <p>Film a shot with your phone. KayArchery shows you what your body did, from set-up to follow-through.</p>
+        <div class="actions">
+          <a class="btn" href="#try">Ask to try it</a>
+          <a class="link" href="#set-up">Walk through a shot</a>
+        </div>
+        <p class="status">Not released yet. We’re building the first version, for Android.</p>
+      </div>
+    </section>
+
+    <section class="step" id="set-up" data-key="setup">
+      <div class="copy">
+        <h2>A shot is more than where the arrow lands.</h2>
+        <h3>Set-up</h3>
+        <p>It starts at your feet. The app looks at how wide you stand and how upright you are, before the string moves at all.</p>
+      </div>
+    </section>
+    <section class="step" id="draw" data-key="draw">
+      <div class="copy">
+        <h3>Draw</h3>
+        <p>It finds the moment you start pulling and the moment you reach your anchor, and times what happens in between.</p>
+      </div>
+    </section>
+    <section class="step" id="hold" data-key="hold">
+      <div class="copy">
+        <h3>Hold</h3>
+        <p>Is your bow arm straight? Is your drawing elbow in line with the arrow? How still are you, really?</p>
+      </div>
+    </section>
+    <section class="step" id="release" data-key="release">
+      <div class="copy">
+        <h3>Release</h3>
+        <p>Too quick to see from the shooting line. Slowed down, you can watch whether your hand travelled straight back or drifted away.</p>
+      </div>
+    </section>
+    <section class="step" id="follow" data-key="follow">
+      <div class="copy">
+        <h3>Follow-through</h3>
+        <p>The arrow is gone and you’re still shooting. The app checks if your bow arm stays up or drops.</p>
+      </div>
+    </section>
+
+    <div class="flight" data-key="flight"></div>
+    <div class="flight" data-key="impact"></div>
+    <div class="flight last" data-key="through"></div>
+
+    <nav class="phases" aria-label="Phases of the shot">
+      <span class="fill"></span>
+      <a href="#set-up">Set-up</a><a href="#draw">Draw</a><a href="#hold">Hold</a><a href="#release">Release</a><a href="#follow">Follow</a>
+    </nav>
+  </div>
+
+  <section class="app" id="app">
+    <div class="intro">
+      <h2>What one clip gives you</h2>
+      <p>These are screens from the version we’re working on. The archer in them is a computer model, not a person.</p>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h3>Your shot as a moving skeleton</h3>
+        <p>Record up to 25 seconds, or pick a clip from your gallery. The app finds the shot, marks each phase on a timeline, and plays it back at half or quarter speed.</p>
+      </div>
+      <figure class="screen">
+        <img src="assets/img/app-shot.webp" width="640" height="1286" alt="Shot page in the app: a skeleton archer at full draw above a timeline of the shot’s phases" loading="lazy">
+        <canvas id="replay" aria-hidden="true"></canvas>
+        <button id="play" type="button" aria-label="Play the shot" hidden></button>
+      </figure>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <h3>Your numbers, next to your range</h3>
+        <p>Most measurements sit beside a range for your age and level, so you can see what is fine and what needs work. For a point to improve, you get a short explanation, a cue and a drill.</p>
+      </div>
+      <figure class="screen list" data-live>
+        <div class="pan">
+          <img src="assets/img/app-numbers.webp" width="640" height="1286" alt="Positioning tab in the app: body measurements, each drawn against a target range" loading="lazy">
+          <svg class="marks" viewBox="0 0 640 1286" aria-hidden="true"><rect x="54" y="302" width="10" height="32" rx="4" style="--from:-8px"/><rect x="496" y="530" width="10" height="32" rx="4" style="--from:-450px"/><rect x="56" y="664" width="10" height="32" rx="4" style="--from:-10px"/><rect x="64" y="798" width="10" height="32" rx="4" style="--from:-18px"/><rect x="428" y="1026" width="10" height="32" rx="4" style="--from:-382px"/><rect x="318" y="1160" width="10" height="32" rx="4" style="--from:-272px" class="off"/></svg>
+        </div>
+        <img class="pin" src="assets/img/app-numbers.webp" width="640" height="191" alt="" loading="lazy">
+      </figure>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h3>Where the arrow went, too</h3>
+        <p>Tap the target face to mark each arrow. The points stay with the shot, so you can look at your form and your group side by side.</p>
+      </div>
+      <figure class="screen" data-live>
+        <img src="assets/img/app-target.webp" width="640" height="972" alt="Target face in the app with five arrows marked on it and a total of 43" loading="lazy">
+        <svg class="face" viewBox="0 0 640 972" aria-hidden="true"><g transform="translate(320 394.5)" stroke-width="2.8"><circle r="233" fill="#eee"/><circle r="208.3" fill="#eee" stroke="#111"/><circle r="185.0" fill="#222" stroke="#8a8a8a"/><circle r="161.7" fill="#222" stroke="#fff"/><circle r="138.4" fill="#3a8dde" stroke="#fff"/><circle r="115.1" fill="#3a8dde" stroke="#111"/><circle r="91.8" fill="#d63a3a" stroke="#111"/><circle r="68.5" fill="#d63a3a" stroke="#111"/><circle r="45.2" fill="#f5c518" stroke="#111"/><circle r="21.9" fill="#f5c518" stroke="#111"/><circle r="9.8" fill="none" stroke="#111" stroke-width="3.6"/><circle r="229.75" fill="none" stroke="#111" stroke-width="6.5"/><g transform="translate(11.7 -28.1)"><g class="hit" style="--n:0"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.5"/><text y="6.5">1</text></g></g><g transform="translate(-37.6 6.8)"><g class="hit" style="--n:1"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.5"/><text y="6.5">2</text></g></g><g transform="translate(28.2 23.3)"><g class="hit" style="--n:2"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.5"/><text y="6.5">3</text></g></g><g transform="translate(-7.6 48.8)"><g class="hit" style="--n:3"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.5"/><text y="6.5">4</text></g></g><g transform="translate(46.4 -16.5)"><g class="hit" style="--n:4"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.5"/><text y="6.5">5</text></g></g></g></svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="belief">
+    <div class="wrap">
+      <h2>Technology supports. Coaches guide.</h2>
+      <p>A camera can measure an angle. It can’t know that you slept badly, changed your limbs last week, or are nervous about Sunday. Your coach does.</p>
+      <p>KayArchery is there for the arrows you shoot between lessons, and gives the two of you something concrete to look at.</p>
+    </div>
+  </section>
+
+  <section class="questions wrap" id="questions">
+    <h2>Before you write to us</h2>
+    <dl>
+      <div><dt>Who is it for?</dt><dd>Recurve and barebow archers who want to understand their own shot, and parents who film their children. An adult holds the account and adds a child as a profile. Compound isn’t supported yet.</dd></div>
+      <div><dt>What do I need?</dt><dd>An Android phone and something steady to stand it on, with your whole body in the picture. There’s no iPhone version yet.</dd></div>
+      <div><dt>When does it come out?</dt><dd>We don’t have a public date. If you’d like to try it before then, send us an email.</dd></div>
+      <div><dt>How sure is the analysis?</dt><dd>It’s a beta. The ranges are a starting point, not a verdict, and none of it is medical advice. If your coach disagrees with the app, go with your coach and tell us.</dd></div>
+      <div><dt>What happens to my video?</dt><dd>The free plan includes 1 video, and it is not persistent. A paid plan keeps your videos for 60 days. The app records no sound and doesn’t ask for your location. The <a href="privacy/">privacy policy</a> has the details.</dd></div>
+    </dl>
+  </section>
+
+  <section class="try" id="try">
+    <div class="wrap">
+      <div>
+        <h2>Want to try it?</h2>
+        <p>Send us an email. The button opens one that’s already started, so you only fill in the blanks.</p>
+        <div class="actions">
+          <a class="btn" id="mail" href="mailto:hello@kay-archery.pro?subject=I%E2%80%99d%20like%20to%20try%20KayArchery">Write the email</a>
+          <button class="btn ghost" id="copy" type="button" hidden>Copy the text</button>
+        </div>
+        <p class="hint" id="copied" role="status"></p>
+        <p class="hint">Or write to <a href="mailto:hello@kay-archery.pro">hello@kay-archery.pro</a> in your own words.</p>
+      </div>
+      <div class="letter">
+        <p><span>To</span> hello@kay-archery.pro</p>
+        <p><span>Subject</span> <b id="subject">I’d like to try KayArchery</b></p>
+        <pre id="template">Hi KayArchery,
+
+I’d like to try the app.
+
+My name:
+I am an archer / parent / coach:
+Bow (recurve or barebow):
+Shooting for (months or years):
+My Android phone:
+What I want to understand about my shot:
+
+Thank you!</pre>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap"><a href="privacy/">Privacy policy</a><a href="terms/">Terms</a><a href="delete-account/">Delete your account</a><a href="mailto:hello@kay-archery.pro">hello@kay-archery.pro</a></div></footer>
-</body></html>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/logo.webp" width="40" height="40" alt="">KayArchery</a>
+    <nav aria-label="Footer">
+      <a href="https://www.instagram.com/kay.archery.official/">Instagram</a>
+      <a href="https://www.tiktok.com/@kay.archery">TikTok</a>
+      <a href="privacy/">Privacy policy</a>
+      <a href="terms/">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
