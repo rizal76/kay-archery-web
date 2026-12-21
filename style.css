@@ -1,17 +1,24 @@
-:root{--forest:#456548;--walnut:#76543D;--cream:#F7F4EA;--card:#FFFCF5;--text:#292D25;--stage:#1E2F23;--sage:#A9C58B;--sand:#D7B18D}
+/* The text pages: privacy, terms, account deletion, 404. The home page has its own file, assets/home.css. */
+@import url(assets/brand.css);
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--text)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--text);font:400 1.0625rem/1.65 var(--font)}
+.wrap{width:min(100% - 2.5rem,46rem);margin-inline:auto}
 header{background:var(--stage);color:var(--cream)}
-header .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 20px}
-header a{color:var(--sage);text-decoration:none;margin-left:16px}
-header a:first-child{margin-left:0;color:var(--cream);font-weight:700;letter-spacing:.3px}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-main{padding:32px 0 56px}
-h1{font-size:2rem;line-height:1.2;margin:.2em 0 .4em;color:var(--forest)}
-h2{margin-top:1.8em;color:var(--walnut)}
-a{color:var(--forest)}
-.hero{background:var(--card);border:1px solid #e3dccb;border-radius:14px;padding:28px;margin:8px 0 24px}
-.note{background:#fff7e0;border:1px solid var(--sand);border-radius:10px;padding:12px 14px;font-size:.95rem}
-.btn{display:inline-block;background:var(--forest);color:var(--card);padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600}
-footer{border-top:1px solid #e3dccb;padding:20px 0;font-size:.9rem;color:#5c6055}
-footer a{margin-right:14px}
+header .wrap{display:flex;flex-wrap:wrap;gap:0 1.75rem;align-items:center;justify-content:space-between;width:min(100% - 2.5rem,76rem);padding-block:1rem}
+header nav{display:flex;flex-wrap:wrap;gap:0 1.75rem}
+header a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--cream);font-weight:500;text-decoration:none;text-underline-offset:.35em}
+header .wrap > a{gap:.7rem;font-weight:700;font-size:1.125rem;letter-spacing:-.02em}
+header .wrap > a::before{content:"";width:2.5rem;height:2.5rem;border-radius:.65rem;background:url(assets/img/logo.webp) center/cover;box-shadow:0 0 0 1px var(--stage-raised)}
+header nav a:hover,footer a:hover{text-decoration:underline}
+main{padding-block:clamp(2.5rem,7vw,5rem)}
+h1{margin:0 0 1.5rem;font-size:clamp(2.25rem,1.6rem + 2.8vw,3.75rem);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
+h2{margin:2.5rem 0 .5rem;font-size:1.375rem;line-height:1.3;letter-spacing:-.02em;color:var(--forest)}
+p,ul,ol{margin:0 0 1rem}
+li{margin-bottom:.4rem}
+a{color:var(--forest);text-underline-offset:.2em}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+.note{padding:1rem 1.25rem;border-radius:1rem;background:var(--card);border:1px solid var(--sand)}
+footer{border-top:1px solid var(--line);padding-block:1.5rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:0 1.75rem}
+footer a{display:inline-flex;align-items:center;min-height:2.75rem;font-size:1rem}
