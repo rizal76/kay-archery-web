@@ -182,21 +182,31 @@ function guides(P, s, j, hand, grip) {
   dashed([[j.rElbow[0] - 0.7, hand[1], hand[2] - 0.45], hand, [grip[0] + 0.9, grip[1], grip[2]]], s.az > 0 ? near('hold') : 0);
 }
 
+const SHAFT = 1.38, ARC = 0.9, START = [0.3, 1.23, 0.15];
+// Where the nock stops so that the tip is exactly on the middle of the target: one shaft back along the arrow's last direction.
+const END = (() => {
+  let end = [TARGET_X - SHAFT, AIM_Y, 0];
+  for (let i = 0; i < 5; i++) {
+    const m = (end[1] - START[1] - Math.PI * ARC) / (end[0] - START[0]), n = Math.hypot(1, m);
+    end = [TARGET_X - SHAFT / n, AIM_Y - (SHAFT * m) / n, 0];
+  }
+  return end;
+})();
 function arrow(P, s, nock, grip) {
   const f = s.fly, dir = [1, (grip[1] - nock[1]) * 0.4, 0];
   let tail = nock;
   if (f > 0) {
     // the flight: a shallow arc to the centre of the target; the trail is the curve from the logo
-    const path = (k) => [mix(0.3, TARGET_X - 1.1, k), mix(1.23, AIM_Y, k) + Math.sin(Math.PI * k) * 0.9, mix(0.15, 0, k)];
+    const path = (k) => { const p = mix(START, END, k); p[1] += Math.sin(Math.PI * k) * ARC; return p; };
     tail = path(f);
-    const ahead = path(Math.min(1, f + 0.01)), before = path(f - 0.01);
-    dir[1] = (ahead[1] - before[1]) / (ahead[0] - before[0] || 1);
+    dir[1] = (END[1] - START[1] + Math.cos(Math.PI * f) * Math.PI * ARC) / (END[0] - START[0]); // slope of the path
     const from = Math.max(0, f - 0.4), pts = Array.from({ length: 28 }, (_, i) => P(path(mix(from, f, i / 27))));
     pts.slice(1).forEach((p, i) => line([pts[i], p], clamp(0.05 * p.s, 0.8, 9) * ((i + 1) / 27), C.sand, 0.9));
   }
   const n = Math.hypot(...dir), at3 = (k) => tail.map((v, i) => v + (dir[i] / n) * k);
-  const a = P(at3(0)), b = P(at3(1.38));
+  const a = P(at3(0)), b = P(at3(SHAFT));
   if (s.dist < 1) return;
+  if (f > 0.9) line([a, b], Math.max(4, 0.05 * a.s), C.stage); // dark edge, so the cream shaft shows on the cream middle
   line([a, b], Math.max(1.5, 0.022 * a.s), C.cream);
   for (const v of [0.07, -0.07]) line([P(at3(0.3)), P(add2(at3(0.06), v)), P(at3(0.1))], Math.max(1, 0.02 * a.s), C.cream);
 }
