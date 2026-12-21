@@ -76,16 +76,34 @@ h1{font-size:clamp(2.5rem,min(1.6rem + 5.4vw,17vh),6.25rem);line-height:.98;lett
 }
 
 /* the app */
-.app{padding-block:clamp(2rem,4vw,4rem) clamp(4rem,10vw,8rem);overflow:clip}
+.app{position:relative;z-index:0;padding-block:clamp(2rem,4vw,4rem) clamp(4rem,10vw,8rem);overflow:clip}
 .app .intro,.feature{width:min(100% - 2.5rem,76rem);margin-inline:auto}
 .app .intro p{margin-top:1.25rem;max-width:34rem;font-size:1.1875rem}
 .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,6vw,6rem);align-items:center;margin-top:clamp(4rem,10vw,8rem)}
 .feature h3{font-size:clamp(1.6rem,1.2rem + 1.7vw,2.6rem);line-height:1.12;color:var(--forest)}
 .feature p{margin-top:1rem;max-width:29rem;font-size:1.1875rem}
-.screen{justify-self:center;width:min(100%,23rem);border-radius:1.25rem;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line),0 2rem 4rem -2rem color-mix(in srgb,var(--stage) 45%,transparent)}
+.screen{position:relative;justify-self:center;width:min(100%,23rem);border-radius:1.25rem;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line),0 2rem 4rem -2rem color-mix(in srgb,var(--stage) 45%,transparent)}
 .screen img{width:100%}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+#replay{position:absolute;left:0;top:16.25%;width:100%;height:65.4%}
+#play{position:absolute;left:3.9%;top:55.9%;width:13.2%;min-width:2.75rem;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+#play:focus-visible{outline-color:var(--cream)}
+.pin{position:absolute;inset:0 0 auto;aspect-ratio:640/191;object-fit:cover;object-position:top}
+.pan{position:relative}
+.marks rect{fill:#2C7A53;transition:transform 1s cubic-bezier(.2,.8,.2,1) .25s}
+.marks .off{fill:var(--text)}
+.hit{transition:transform .22s ease-in calc(var(--n)*.28s + .2s),opacity .1s linear calc(var(--n)*.28s + .2s)}
+.hit text{font:800 18px Roboto,var(--font);text-anchor:middle;fill:var(--text);stroke:none}
+/* set by screens.js until the screen is in view */
+.wait rect{transform:translateX(var(--from))}
+.wait .hit{opacity:0;transform:scale(2.6)}
+/* target rings a step behind the screens */
+.feature{position:relative}
+.feature > *{position:relative}
+.feature::before{content:"";position:absolute;z-index:-1;left:75%;top:50%;width:44rem;height:44rem;margin:-22rem;border-radius:50%;background:repeating-radial-gradient(circle,#EDE8D8 0 3.8rem,transparent 3.85rem 7.6rem)}
+.feature.flip::before{left:25%}
 @media (min-width:720px){.flip .screen{order:-1}}
-@media (max-width:719px){.feature{grid-template-columns:minmax(0,1fr)}.screen{width:min(100%,21rem)}}
+@media (max-width:719px){.feature{grid-template-columns:minmax(0,1fr)}.screen{width:min(100%,21rem)}.feature::before,.feature.flip::before{left:50%;top:auto;bottom:0;width:30rem;height:30rem;margin:0 0 0 -15rem}}
 
 /* belief */
 .belief{position:relative;overflow:clip;background:var(--walnut);color:var(--cream);padding-block:clamp(6rem,14vw,12rem)}
@@ -130,9 +148,22 @@ footer nav a{display:inline-flex;align-items:center;min-height:2.75rem;text-deco
 /* parallax for the parts below the shot: the browser runs it, no script; older browsers show the page still */
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
-    @keyframes rise{from{transform:translateY(5rem)}to{transform:translateY(-5rem)}}
+    /* a screen comes in turned away, faces you while you read, and turns off again */
+    @keyframes rise{
+      from{transform:perspective(70rem) translateY(6rem) rotateX(14deg) rotateY(var(--turn)) scale(.92);animation-timing-function:ease-out}
+      45%,58%{transform:perspective(70rem)}
+      58%{animation-timing-function:ease-in}
+      to{transform:perspective(70rem) translateY(-4rem) rotateX(-8deg) rotateY(calc(var(--turn)*-.5)) scale(.96)}
+    }
+    @keyframes behind{from{transform:translateY(-10rem) scale(.8)}to{transform:translateY(10rem) scale(1.12)}}
+    @keyframes scroll{to{transform:translateY(-16%)}}
     @keyframes rings{from{transform:translateY(-9rem) scale(.8)}to{transform:translateY(9rem) scale(1.1)}}
-    .screen{animation:rise linear both;animation-timeline:view()}
+    .screen{--turn:-16deg;animation:rise linear both;animation-timeline:view()}
+    .flip .screen{--turn:16deg}
+    .feature::before{animation:behind linear both;animation-timeline:view()}
+    /* the list moves under its header, as it does in the app */
+    .list{aspect-ratio:640/1080;view-timeline:--list}
+    .pan{animation:scroll ease-in-out both;animation-timeline:--list;animation-range:cover 38% cover 66%}
     .belief::before{animation:rings linear both;animation-timeline:view()}
   }
 }

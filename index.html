@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/home.css">
 <script type="module" src="assets/stage.js"></script>
+<script type="module" src="assets/screens.js"></script>
 <script type="module" src="assets/home.js"></script>
 </head>
 <body>
@@ -105,7 +106,11 @@
         <h3>Your shot as a moving skeleton</h3>
         <p>Record up to 25 seconds, or pick a clip from your gallery. The app finds the shot, marks each phase on a timeline, and plays it back at half or quarter speed.</p>
       </div>
-      <figure class="screen"><img src="assets/img/app-shot.webp" width="640" height="1286" alt="Shot page in the app: a skeleton archer at full draw above a timeline of the shot’s phases" loading="lazy"></figure>
+      <figure class="screen">
+        <img src="assets/img/app-shot.webp" width="640" height="1286" alt="Shot page in the app: a skeleton archer at full draw above a timeline of the shot’s phases" loading="lazy">
+        <canvas id="replay" aria-hidden="true"></canvas>
+        <button id="play" type="button" aria-label="Play the shot" hidden></button>
+      </figure>
     </div>
 
     <div class="feature flip">
@@ -113,7 +118,13 @@
         <h3>Your numbers, next to your range</h3>
         <p>Most measurements sit beside a range for your age and level, so you can see what is fine and what needs work. For a point to improve, you get a short explanation, a cue and a drill.</p>
       </div>
-      <figure class="screen"><img src="assets/img/app-numbers.webp" width="640" height="1286" alt="Positioning tab in the app: body measurements, each drawn against a target range" loading="lazy"></figure>
+      <figure class="screen list" data-live>
+        <div class="pan">
+          <img src="assets/img/app-numbers.webp" width="640" height="1286" alt="Positioning tab in the app: body measurements, each drawn against a target range" loading="lazy">
+          <svg class="marks" viewBox="0 0 640 1286" aria-hidden="true"><rect x="54" y="302" width="10" height="32" rx="4" style="--from:-8px"/><rect x="496" y="530" width="10" height="32" rx="4" style="--from:-450px"/><rect x="56" y="664" width="10" height="32" rx="4" style="--from:-10px"/><rect x="64" y="798" width="10" height="32" rx="4" style="--from:-18px"/><rect x="428" y="1026" width="10" height="32" rx="4" style="--from:-382px"/><rect x="318" y="1160" width="10" height="32" rx="4" style="--from:-272px" class="off"/></svg>
+        </div>
+        <img class="pin" src="assets/img/app-numbers.webp" width="640" height="191" alt="" loading="lazy">
+      </figure>
     </div>
 
     <div class="feature">
@@ -121,7 +132,10 @@
         <h3>Where the arrow went, too</h3>
         <p>Tap the target face to mark each arrow. The points stay with the shot, so you can look at your form and your group side by side.</p>
       </div>
-      <figure class="screen"><img src="assets/img/app-target.webp" width="640" height="972" alt="Target face in the app with five arrows marked on it and a total of 43" loading="lazy"></figure>
+      <figure class="screen" data-live>
+        <img src="assets/img/app-target.webp" width="640" height="972" alt="Target face in the app with five arrows marked on it and a total of 43" loading="lazy">
+        <svg class="face" viewBox="0 0 640 972" aria-hidden="true"><g transform="translate(320 394.5)" stroke-width="2.8"><circle r="233" fill="#eee"/><circle r="208.3" fill="#eee" stroke="#111"/><circle r="185.0" fill="#222" stroke="#8a8a8a"/><circle r="161.7" fill="#222" stroke="#fff"/><circle r="138.4" fill="#3a8dde" stroke="#fff"/><circle r="115.1" fill="#3a8dde" stroke="#111"/><circle r="91.8" fill="#d63a3a" stroke="#111"/><circle r="68.5" fill="#d63a3a" stroke="#111"/><circle r="45.2" fill="#f5c518" stroke="#111"/><circle r="21.9" fill="#f5c518" stroke="#111"/><circle r="9.8" fill="none" stroke="#111" stroke-width="3.6"/><circle r="229.75" fill="none" stroke="#111" stroke-width="6.5"/><g transform="translate(11.7 -28.1)"><g class="hit" style="--n:0"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.5"/><text y="6.5">1</text></g></g><g transform="translate(-37.6 6.8)"><g class="hit" style="--n:1"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.5"/><text y="6.5">2</text></g></g><g transform="translate(28.2 23.3)"><g class="hit" style="--n:2"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.5"/><text y="6.5">3</text></g></g><g transform="translate(-7.6 48.8)"><g class="hit" style="--n:3"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.5"/><text y="6.5">4</text></g></g><g transform="translate(46.4 -16.5)"><g class="hit" style="--n:4"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.5"/><text y="6.5">5</text></g></g></g></svg>
+      </figure>
     </div>
   </section>
 
