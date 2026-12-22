@@ -1,5 +1,5 @@
 // The email button and the copy button both use the letter shown on the page, so there is one text to edit.
-const to = 'indrabayu.rizal@gmail.com';
+const to = 'kay.archery.app@gmail.com';
 const subject = document.getElementById('subject').textContent;
 const body = document.getElementById('template').textContent;
 
