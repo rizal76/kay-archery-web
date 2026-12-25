@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KayArchery: see what your body does in every shot</title>
-<meta name="description" content="KayArchery is an Android app in development for recurve and barebow archers. Film a shot with your phone and see what your body did, from set-up to follow-through.">
+<title>KayArchery: archery form analysis app for Android</title>
+<meta name="description" content="Archery form analysis app for recurve and barebow, in development for Android. Film a shot and see what your body did, from set-up to follow-through.">
 <link rel="canonical" href="https://www.kay-archery.pro/">
+<meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#1E2F23">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="KayArchery">
 <meta property="og:url" content="https://www.kay-archery.pro/">
 <meta property="og:title" content="KayArchery: every shot tells a story">
 <meta property="og:description" content="Film a shot with your phone and see what your body did, from set-up to follow-through. In development for Android.">
@@ -20,6 +22,53 @@
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/home.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.kay-archery.pro/#organization",
+      "name": "KayArchery",
+      "alternateName": "Kay Archery",
+      "url": "https://www.kay-archery.pro/",
+      "logo": "https://www.kay-archery.pro/assets/img/icon.png",
+      "email": "kay.archery.app@gmail.com",
+      "sameAs": [
+        "https://www.instagram.com/kay.archery.official/",
+        "https://www.tiktok.com/@kay.archery"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.kay-archery.pro/#website",
+      "name": "KayArchery",
+      "alternateName": "Kay Archery",
+      "url": "https://www.kay-archery.pro/",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://www.kay-archery.pro/#organization" }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://www.kay-archery.pro/#app",
+      "name": "KayArchery",
+      "description": "Archery form analysis app for recurve and barebow archers. Film a shot with a phone and see what the body did, from set-up to follow-through.",
+      "url": "https://www.kay-archery.pro/",
+      "image": "https://www.kay-archery.pro/assets/img/share.jpg",
+      "operatingSystem": "Android",
+      "applicationCategory": "SportsApplication",
+      "creativeWorkStatus": "In development, not released yet",
+      "featureList": [
+        "Finds the phases of a shot: set-up, draw, hold, release, follow-through",
+        "Plays the shot back as a moving skeleton at half or quarter speed",
+        "Shows most measurements beside a range for the archer's age and level",
+        "Marks each arrow on a target face, saved with the shot"
+      ],
+      "publisher": { "@id": "https://www.kay-archery.pro/#organization" }
+    }
+  ]
+}
+</script>
 <script type="module" src="assets/stage.js"></script>
 <script type="module" src="assets/screens.js"></script>
 <script type="module" src="assets/home.js"></script>
@@ -44,7 +93,7 @@
     <section class="hero" data-key="hero">
       <div class="copy">
         <h1>Every shot tells a story.</h1>
-        <p>Film a shot with your phone. KayArchery shows you what your body did, from set-up to follow-through.</p>
+        <p>KayArchery is an archery form analysis app. Film a shot with your phone and see what your body did, from set-up to follow-through.</p>
         <div class="actions">
           <a class="btn" href="#try">Ask to try it</a>
           <a class="link" href="#set-up">Walk through a shot</a>
@@ -149,12 +198,14 @@
 
   <section class="questions wrap" id="questions">
     <h2>Before you write to us</h2>
-    <dl>
-      <div><dt>Who is it for?</dt><dd>Recurve and barebow archers who want to understand their own shot, and parents who film their children. An adult holds the account and adds a child as a profile. Compound isn’t supported yet.</dd></div>
-      <div><dt>What do I need?</dt><dd>An Android phone and something steady to stand it on, with your whole body in the picture. There’s no iPhone version yet.</dd></div>
-      <div><dt>When does it come out?</dt><dd>We don’t have a public date. If you’d like to try it before then, send us an email.</dd></div>
-      <div><dt>How sure is the analysis?</dt><dd>It’s a beta. The ranges are a starting point, not a verdict, and none of it is medical advice. If your coach disagrees with the app, go with your coach and tell us.</dd></div>
-      <div><dt>What happens to my video?</dt><dd>The free plan includes 1 video, and it is not persistent. A paid plan keeps your videos for 60 days. The app records no sound and doesn’t ask for your location. The <a href="privacy/">privacy policy</a> has the details.</dd></div>
+    <dl itemscope itemtype="https://schema.org/FAQPage">
+      <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><dt itemprop="name">What is KayArchery?</dt><dd itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text">An archery form analysis app for Android, for recurve and barebow. You film a shot with your phone. The app finds each phase, from set-up to follow-through, shows your body as a moving skeleton, and puts most measurements beside a range for your age and level. It’s still in development.</span></dd></div>
+      <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><dt itemprop="name">What does it look at in a shot?</dt><dd itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text">At set-up, how wide you stand and how upright you are. In the draw, when you start pulling, when you reach your anchor, and the time in between. In the hold, your bow arm, your drawing elbow and how still you are. After the release, whether your bow arm stays up or drops.</span></dd></div>
+      <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><dt itemprop="name">Who is KayArchery for?</dt><dd itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text">Recurve and barebow archers who want to understand their own shot, and parents who film their children. An adult holds the account and adds a child as a profile. Compound isn’t supported yet.</span></dd></div>
+      <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><dt itemprop="name">What do I need to use KayArchery?</dt><dd itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text">An Android phone and something steady to stand it on, with your whole body in the picture. There’s no iPhone version yet.</span></dd></div>
+      <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><dt itemprop="name">When does KayArchery come out?</dt><dd itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text">We don’t have a public date. If you’d like to try it before then, send us an email.</span></dd></div>
+      <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><dt itemprop="name">How sure is the analysis?</dt><dd itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text">It’s a beta. The ranges are a starting point, not a verdict, and none of it is medical advice. If your coach disagrees with the app, go with your coach and tell us.</span></dd></div>
+      <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><dt itemprop="name">What happens to my video?</dt><dd itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><span itemprop="text">The free plan includes 1 video, and it is not persistent. A paid plan keeps your videos for 60 days. The app records no sound and doesn’t ask for your location. The <a href="privacy/">privacy policy</a> has the details.</span></dd></div>
     </dl>
   </section>
 
