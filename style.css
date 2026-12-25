@@ -1,4 +1,4 @@
-/* The text pages: privacy, terms, account deletion, 404. The home page has its own file, assets/home.css. */
+/* The text pages: the guide, privacy, terms, account deletion, 404. The home page has its own file, assets/home.css. */
 @import url(assets/brand.css);
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}

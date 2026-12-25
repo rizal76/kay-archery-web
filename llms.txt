@@ -1,23 +1,26 @@
 # KayArchery
 
-> KayArchery (also written Kay Archery) is an archery form analysis app for Android, for recurve and barebow archers. You film a shot with a phone and see what your body did, from set-up to follow-through. It is in development and not released yet; there is no public release date.
+> KayArchery (also written Kay Archery) is an archery form analysis app for Android, for recurve and barebow archers. You film a shot with a phone and see what your body did, from set-up to follow-through.
 
 - Who it is for: recurve and barebow archers, and parents who film their children. Compound is not supported yet.
 - What it needs: an Android phone and something steady to stand it on, with the whole body in the picture. There is no iPhone version yet.
 - What it does: finds the phases of a shot (set-up, draw, hold, release, follow-through), plays the shot back as a moving skeleton at half or quarter speed, shows most measurements beside a range for the archer's age and level, and lets you mark each arrow on a target face.
 - For a point to improve, it gives a short explanation, a cue and a drill.
-- Limits: it is a beta. The ranges are a starting point, not a verdict, and not medical advice. It supports a coach and does not replace one.
+- Limits: the ranges are a starting point, not a verdict, and not medical advice. It supports a coach and does not replace one.
 - Plans: the free plan includes 1 video, which is not persistent. A paid plan keeps videos for 60 days.
-- To try it before release: email kay.archery.app@gmail.com
+- To try it: email kay.archery.app@gmail.com
 
 ## Pages
 
 - [Home](https://www.kay-archery.pro/): what the app does, screens, common questions
+- [How to check your archery form with a phone video](https://www.kay-archery.pro/archery-form-check/): how to film a shot, what to look at in each phase, and what studies say
 - [Privacy policy](https://www.kay-archery.pro/privacy/): what is collected, why, and where it is stored
-- [Terms of use](https://www.kay-archery.pro/terms/): beta terms, plans and payment
+- [Terms of use](https://www.kay-archery.pro/terms/): terms, plans and payment
 - [Delete your account](https://www.kay-archery.pro/delete-account/): how to delete an account and its data
 
 ## Official profiles
+
+KayArchery also posts archery stories and sports science there, with sources.
 
 - [Instagram](https://www.instagram.com/kay.archery.official/)
 - [TikTok](https://www.tiktok.com/@kay.archery)
